@@ -1,6 +1,6 @@
 ---
 name: linkedin-prospecting-government-buyers
-description: Find government buyers that are likely to buy soon from Sell to State tender and award data (planned notices, contracts near renewal, regular purchases, technologies in past contracts, new buyers of a competitor), then find the people at each buyer on LinkedIn and draft and send approved messages with Grip. Use when the user wants to prospect public-sector accounts on LinkedIn, engage government buyers before a tender, build a list of people at agencies, or run outreach to public buyers from Claude or another agent.
+description: Find government buyers that are likely to buy soon from Sell to State tender and award data (planned notices, contracts near renewal, regular purchases, technologies in past contracts, new buyers of a competitor), and suppliers that just won a contract and may need subcontractors. Then find the people at each buyer on LinkedIn and draft and send approved messages with Grip. Use when the user wants to prospect public-sector accounts on LinkedIn, engage government buyers before a tender, build a list of people at agencies, or run outreach to public buyers from Claude or another agent.
 ---
 
 # LinkedIn prospecting for government buyers (Sell to State + Grip)
@@ -44,6 +44,9 @@ d. A technology in past contracts: the buyer named a product that the user repla
 e. New buyers of a competitor: the buyer just chose a supplier in the user's field.
    MCP `search` with `{"scope": "suppliers", "match": "name", "q": "<competitor>"}` -> the `slug` and `country`. Then `search_awards` with `{"country": "<slug>", "supplier_slug": "<slug>", "awarded_days": 365}`, and again with `year` for each of the 3 years before. (`awarded_days` in `search_awards` takes 7, 30, 90 or 365.) A buyer in the first list and not in the others is new for the competitor.
 
+f. Winners that may need subcontractors: a supplier that just won a large contract in the user's field and region.
+   MCP `search`: `{"scope": "tenders", "q": "<subject>", "country": "<slug>", "lifecycle": "awarded", "awarded_days": 120, "amount_min": <value>}`. The winner is the second part of `sub`. The winner is a private company: the open-tender check below does not apply to it.
+
 Leave out every buyer with an open tender in the subject: MCP `search` with `lifecycle: "open"`, `q: "<subject>"`, `country`, and keep the hits whose `sub` starts with the buyer name. Tell the user which buyers you left out and why.
 
 Show the list (buyer, country, signal, evidence, timing) and ask the user to confirm it before step 3.
@@ -66,6 +69,8 @@ Use Grip people search with the buyer name as the company and these titles:
 | Chief digital, information or technology officer (IT subjects) | Owns the strategy and the standards |
 
 Do not add the contracting officer named in an open notice. That person takes questions only through the official channel.
+
+For a winner from 1f, search the winner as the company with these titles: contract or project manager, head of operations, supply chain or partnerships lead. The first message gives the award (value and date), the user's subcontract proof and one question about the delivery, for example local installers or capacity.
 
 Then ask Grip which teammates know each person (warm paths) and which people changed jobs in the last 90 days. Show the table: person, title, buyer, signal, warm path.
 
