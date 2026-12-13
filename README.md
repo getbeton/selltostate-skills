@@ -40,7 +40,7 @@ Give your agent government procurement data: tenders and contract awards from of
 
 | Part | File | Used by |
 |---|---|---|
-| 20 skills | `skills/*/SKILL.md` | Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenClaw, Hermes and other agents that read SKILL.md |
+| 21 skills | `skills/*/SKILL.md` | Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenClaw, Hermes and other agents that read SKILL.md |
 | Remote MCP server | `.mcp.json`, `mcp.json`, `gemini-extension.json` | The same agents, plus Claude.ai and ChatGPT |
 | Plugin manifests | `.claude-plugin/`, `plugin.json` | Claude Code plugin and marketplace, the Agent Plugins format (ChatGPT, Codex, Cursor) |
 
@@ -50,6 +50,7 @@ Give your agent government procurement data: tenders and contract awards from of
 |---|---|
 | `find-open-tenders` | Find tenders that accept bids, by keyword and country, with deadline and official link |
 | `research-public-buyer` | Profile a ministry, council, hospital or university: spend, sectors, top suppliers, open tenders |
+| `linkedin-prospecting-government-buyers` | Pick buyers from tender and award signals, find the people at each buyer on LinkedIn and send approved messages with [Grip](https://trygrip.io/?utm_source=selltostate&utm_medium=referral&utm_campaign=selltostate-skills) |
 | `competitor-government-wins` | See the public contracts a company won, or which companies win contracts for a subject |
 | `tender-alerts` | Save a search and get new matches by email, webhook, Google Sheets or a polling job |
 | `sell-to-state-api` | Reference for the REST API and the MCP tools: auth, filters, errors, limits |
